@@ -9,12 +9,13 @@ const TITLE = "SPIDER-MAN";
 
 const STICKERS = [
   { label: "I ♥ NY", rot: -8, cls: "left-[6%] top-[26%] bg-web text-white", depth: -1 },
-  { label: "NYC", rot: 7, cls: "right-[8%] top-[20%] bg-white text-ink", depth: 1 },
-  { label: "QUEENS 74", rot: -4, cls: "left-[12%] bottom-[26%] bg-ink-3 text-white", depth: -1.6 },
-  { label: "★ ISSUE 01", rot: 3, cls: "right-[12%] bottom-[30%] bg-white text-ink", depth: 1.4 },
+  { label: "NYC", rot: 7, cls: "right-[8%] top-[18%] bg-white text-ink", depth: 1 },
+  { label: "QUEENS 74", rot: -4, cls: "left-[5%] bottom-[16%] bg-ink-3 text-white", depth: -1.6 },
+  { label: "★ ISSUE 01", rot: 3, cls: "right-[6%] bottom-[12%] bg-white text-ink", depth: 1.4 },
   { label: "AIR MAIL", rot: -2, cls: "right-[26%] top-[12%] bg-ink-2 text-mute", depth: 0.8 },
   { label: "WEB-HEAD", rot: 6, cls: "left-[24%] top-[13%] bg-white text-ink", depth: -0.7 },
 ];
+
 
 export function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null);

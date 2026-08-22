@@ -7,12 +7,13 @@ import g5 from "@/assets/gal-5.jpg";
 import city from "@/assets/cine-city.jpg";
 
 const ITEMS = [
-  { src: g1, alt: "Silhouette crouched on a rooftop ledge", cls: "col-span-6 md:col-span-4 h-[52vh] md:mt-24" },
-  { src: g2, alt: "Gloved hand on a concrete wall", cls: "col-span-6 md:col-span-5 md:col-start-6 h-[38vh]" },
-  { src: city, alt: "Wet city street at night", cls: "col-span-12 md:col-span-6 md:col-start-2 h-[46vh] md:-mt-16" },
-  { src: g3, alt: "Rooftop water tower in red fog", cls: "col-span-6 md:col-span-3 md:col-start-9 h-[40vh]" },
-  { src: g5, alt: "Empty subway platform at night", cls: "col-span-6 md:col-span-4 md:col-start-5 h-[50vh]" },
+  { src: g1, alt: "Silhouette crouched on a rooftop ledge", cls: "col-span-7 md:col-span-5 h-[46vh] md:h-[62vh] md:mt-20" },
+  { src: g2, alt: "Gloved hand on a concrete wall", cls: "col-span-5 md:col-span-7 h-[30vh] md:h-[42vh]" },
+  { src: city, alt: "Wet city street at night", cls: "col-span-12 md:col-span-7 h-[36vh] md:h-[52vh] md:-mt-24" },
+  { src: g3, alt: "Rooftop water tower in red fog", cls: "col-span-6 md:col-span-5 h-[30vh] md:h-[40vh]" },
+  { src: g5, alt: "Empty subway platform at night", cls: "col-span-6 md:col-span-4 md:col-start-8 h-[34vh] md:h-[50vh] md:-mt-10" },
 ];
+
 
 export function Gallery() {
   const root = useRef<HTMLElement>(null);
