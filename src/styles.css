@@ -361,6 +361,23 @@ body {
   }
 }
 
+/* Mobile / coarse pointer: no ambient background drift, no 3D tilt.
+   Scroll-driven reveals and section transitions stay intact. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .ambient-spotlight,
+  .ambient-grid,
+  .grain,
+  .grain::before,
+  .grain::after {
+    animation: none !important;
+  }
+
+  .hero-mask {
+    transform-style: flat !important;
+    perspective: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -370,6 +387,7 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
 
 :where(a, button, [tabindex]):focus-visible {
   outline: 2px solid var(--web);
