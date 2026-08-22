@@ -6,6 +6,7 @@ export function CineImage() {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".cine-img",
@@ -18,6 +19,8 @@ export function CineImage() {
           scrollTrigger: { trigger: root.current, start: "top 80%" },
         },
       );
+      // Background drift is desktop-only; mobile keeps the still framing.
+      if (!desktop) return;
       gsap.to(".cine-img", {
         yPercent: -8,
         ease: "none",
@@ -26,6 +29,7 @@ export function CineImage() {
     }, root);
     return () => ctx.revert();
   }, []);
+
 
   return (
     <section ref={root} className="relative z-10 bg-ink" aria-label="Cinematic still">
