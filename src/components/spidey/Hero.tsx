@@ -212,11 +212,14 @@ export function Hero({ ready }: { ready: boolean }) {
               height={1280}
               fetchPriority="high"
               className="h-[46vh] w-auto object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.85)] md:h-[62vh]"
+              style={{
+                maskImage:
+                  "linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.35) 84%, transparent 100%)",
+                WebkitMaskImage:
+                  "linear-gradient(to bottom, black 0%, black 62%, rgba(0,0,0,0.35) 84%, transparent 100%)",
+              }}
             />
-            <div
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3"
-              style={{ background: "linear-gradient(to top, var(--ink), transparent)" }}
-            />
+
           </div>
         </div>
 
