@@ -83,8 +83,41 @@ export function Hero({ ready }: { ready: boolean }) {
   useEffect(() => {
     if (!ready || !root.current) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (reduced || !isDesktop) return;
+    const isDesktop = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
+    if (reduced) return;
+
+    // Mobile / touch: no pin, no background drift, no depth parallax.
+    // Keep a single cinematic hand-off as the hero leaves the viewport.
+    if (!isDesktop) {
+      const ctx = gsap.context(() => {
+        gsap.to(".hero-stage", {
+          opacity: 0,
+          scale: 0.97,
+          y: -40,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+        gsap.to(".hero-veil", {
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: root.current,
+            start: "40% top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }, root);
+      return () => {
+        ctx.revert();
+        ScrollTrigger.refresh();
+      };
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -122,13 +155,14 @@ export function Hero({ ready }: { ready: boolean }) {
     };
   }, [ready]);
 
-  // Mask 3D tilt
+  // Mask 3D tilt (desktop + fine pointer only)
   useEffect(() => {
     const el = maskWrap.current;
     if (!el) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
+    const fine = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
     if (reduced || !fine) return;
+
 
     const qx = gsap.quickTo(el, "rotateY", { duration: 0.6, ease: "power3.out" });
     const qy = gsap.quickTo(el, "rotateX", { duration: 0.6, ease: "power3.out" });
