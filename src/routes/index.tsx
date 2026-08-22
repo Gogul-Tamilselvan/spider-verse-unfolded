@@ -1,24 +1,60 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useCallback, useState } from "react";
+import { SmoothScroll } from "@/components/spidey/SmoothScroll";
+import { Cursor } from "@/components/spidey/Cursor";
+import { Loader } from "@/components/spidey/Loader";
+import { Nav } from "@/components/spidey/Nav";
+import { Hero } from "@/components/spidey/Hero";
+import { Story } from "@/components/spidey/Story";
+import { CineImage } from "@/components/spidey/CineImage";
+import { Powers } from "@/components/spidey/Powers";
+import { Marquee } from "@/components/spidey/Marquee";
+import { Gallery } from "@/components/spidey/Gallery";
+import { News } from "@/components/spidey/News";
+import { Finale } from "@/components/spidey/Finale";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Spider-Man — A Cinematic Web Experience" },
+      {
+        name: "description",
+        content:
+          "Scroll through a cinematic Spider-Man movie experience: massive typography, layered artwork and motion-designed storytelling from the rooftops of New York.",
+      },
+      { property: "og:title", content: "Spider-Man — A Cinematic Web Experience" },
+      {
+        property: "og:description",
+        content:
+          "A dark, editorial, scroll-driven movie landing page: hero collage, powers, gallery and the city that made him.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [ready, setReady] = useState(false);
+  const onDone = useCallback(() => setReady(true), []);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="relative bg-ink text-white">
+      <SmoothScroll />
+      <Cursor />
+      <Loader onDone={onDone} />
+      <Nav />
+      <main>
+        <Hero ready={ready} />
+        <Story />
+        <CineImage />
+        <Powers />
+        <Marquee />
+        <Gallery />
+        <News />
+        <Finale />
+      </main>
     </div>
   );
 }
